@@ -42,7 +42,11 @@ logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 STYLESHEET = ROOT / "static" / "style.css"
-TAGLINE = "Claude proposes, code disposes. Every decision is journaled, scored and published."
+TAGLINE = "Claude proposes, code disposes. Every decision is journalled, scored and published."
+DESCRIPTION = (
+    "A public trading experiment on 11 Hyperliquid markets. "
+    "Claude proposes trades and code enforces risk limits. Every cycle is published and scored."
+)
 SP500_PORTFOLIO = "baseline:sp500"
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
@@ -145,6 +149,7 @@ class IndexPage:
     asset_prefix: str
     name: str
     tagline: str
+    description: str
     mode: str | None
     last_cycle: str | None
     halt: str | None
@@ -302,6 +307,7 @@ def _index_page(
         asset_prefix="",
         name=name,
         tagline=TAGLINE,
+        description=DESCRIPTION,
         mode=latest.mode.upper(),
         last_cycle=_when(latest.finished_at),
         halt=halt,
@@ -332,6 +338,7 @@ def _blank_page(name: str, halt: str | None, built: str) -> IndexPage:
         asset_prefix="",
         name=name,
         tagline=TAGLINE,
+        description=DESCRIPTION,
         mode=None,
         last_cycle=None,
         halt=halt,
@@ -465,7 +472,7 @@ def _calibration(scores: ScoreReport | None, config_id: str) -> tuple[bool, dict
     if forecast is None:
         return False, {}, "No forecast scores for the champion yet."
     if not forecast.calibration:
-        return False, {}, "No calibration bins for the champion yet."
+        return False, {}, "None of the champion's forecasts has resolved yet (each resolves after 24 hours)."
     points: list[dict[str, float]] = [
         {"x": item.mean_prob, "y": item.hit_rate} for item in forecast.calibration
     ]

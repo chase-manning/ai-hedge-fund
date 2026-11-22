@@ -1,7 +1,7 @@
 {% extends "base.html.j2" %}
 {% block content %}
 <header>
-  <p class="kicker">Research report</p>
+  <p class="kicker">Public trading experiment</p>
   <h1>{{ page.name }}</h1>
   <p class="tagline">{{ page.tagline }}</p>
   <p class="banner">
@@ -13,7 +13,7 @@
 {% if page.empty %}
 <section>
   <h2>No cycles yet</h2>
-  <p>The journal does not contain a cycle yet. Equity, scores, positions, and written decisions will appear here after the first cycle.</p>
+  <p>The journal has no cycles yet. Equity, scores, positions and written decisions will appear here after the first cycle is published.</p>
   <p>This is an experiment, not investment advice.</p>
 </section>
 {% else %}
@@ -80,7 +80,7 @@
 <section>
   <h2>Calibration</h2>
   {% if page.has_calibration %}
-  <p>Mean predicted probability against the share of outcomes that finished higher. The straight line is perfect calibration.</p>
+  <p>Mean predicted probability against the share of outcomes that finished higher. Points show the champion's probability bins. The dashed diagonal line is perfect calibration.</p>
   <div class="chart chart-short"><canvas id="calibration-chart"></canvas></div>
   {% else %}
   <p>{{ page.calibration_note }}</p>
@@ -218,11 +218,11 @@
 <section>
   <h2>Method and caveats</h2>
   <div class="prose">
-    <p>Evaluation is forward only. Large language models have memorised prices up to their training cutoff, so a backtest over that history would be contaminated. Removing tickers or dates does not repair it. Figures on this page start at the first published cycle.</p>
-    <p>Every configuration sees the same snapshot and the same news digest. Differences come from the configuration.</p>
-    <p>Fees, funding, and model costs are included. The leaderboard sorts by return after model cost. Sharpe is reported after 30 cycles.</p>
-    <p>Paper accounts share one fill model. When a live account is enabled, only the champion sends orders to the execution venue (Hyperliquid). Testnet uses that same path with test funds. Paper and live can differ because fills, funding, and timing differ.</p>
-    <p>Autonomy for the real venue has three modes. Paper never sends a real order. Approve prints the gated plan and waits for a person to confirm. Auto sends the gated plan without a confirmation. The default is approve.</p>
+    <p>Evaluation is forward only, and there is no backtest. Language models have memorised price history up to their training cutoff, so testing over that period would be contaminated. Hiding tickers or dates does not fix this. The figures on this page start at the first published cycle.</p>
+    <p>Every model configuration sees the same market snapshot and news digest. Differences between them come from the configuration.</p>
+    <p>Fees, funding and model costs are included. The leaderboard sorts by return after model cost. Sharpe is shown after 30 cycles of returns.</p>
+    <p>All paper accounts share one fill model (5 bps slippage plus taker fees). When live trading is enabled, only the champion sends orders to Hyperliquid. Testnet uses the same path with test funds. Paper and live results can differ because fills, funding and timing differ.</p>
+    <p>There are three autonomy modes for the real venue. Paper never sends a real order. Approve prints the gated plan and waits for a person to confirm. Auto sends it without confirmation. Approve is the default.</p>
     <p>This is an experiment, not investment advice.</p>
   </div>
 </section>

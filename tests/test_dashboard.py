@@ -34,7 +34,7 @@ from fund.contracts import (
     Snapshot,
     StopOrder,
 )
-from fund.dashboard.build import build_site
+from fund.dashboard.build import DESCRIPTION, build_site
 from tests.factories import make_decision, make_snapshot
 
 NOW = datetime(2026, 10, 17, 20, 0, tzinfo=UTC)
@@ -105,10 +105,12 @@ def built(tmp_path: Path) -> Path:
 def test_header_shows_identity_mode_halt_and_last_cycle(built: Path) -> None:
     html = (built / "index.html").read_text()
     assert "<h1>AI Hedge Fund</h1>" in html
-    assert "Claude proposes, code disposes. Every decision is journaled, scored and published." in html
+    assert "Claude proposes, code disposes. Every decision is journalled, scored and published." in html
     assert '<span class="badge">PAPER</span>' in html
     assert "Last cycle 17 Oct 2026, 16:05 UTC" in html
     assert "Halted. Drawdown halt" in html
+    assert f'<meta name="description" content="{DESCRIPTION}">' in html
+    assert f'<meta property="og:description" content="{DESCRIPTION}">' in html
 
 
 def test_section_headings_appear_in_order(built: Path) -> None:
@@ -373,7 +375,7 @@ def test_headline_uses_paper_equity_without_series(tmp_path: Path) -> None:
     assert "No open positions." in html
     assert "Champion paper account" in html
     assert "A halt is active" in html
-    assert "No calibration bins for the champion yet." in html
+    assert "None of the champion&#39;s forecasts has resolved yet (each resolves after 24 hours)." in html
 
 
 def test_naive_now_is_rejected(tmp_path: Path) -> None:
