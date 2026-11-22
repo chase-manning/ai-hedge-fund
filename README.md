@@ -2,8 +2,8 @@
 
 An open-source Python experiment that runs a trading fund in public across 11 perpetual futures markets. Claude proposes, code disposes. Every decision is journalled, scored and published.
 
-[![CI](https://github.com/chase-mew/ai-hedge-fund/actions/workflows/ci.yml/badge.svg)](https://github.com/chase-mew/ai-hedge-fund/actions/workflows/ci.yml)
-[Dashboard](https://chase-mew.github.io/ai-hedge-fund/)
+[![CI](https://github.com/chase-manning/ai-hedge-fund/actions/workflows/ci.yml/badge.svg)](https://github.com/chase-manning/ai-hedge-fund/actions/workflows/ci.yml)
+[Dashboard](https://chase-manning.github.io/ai-hedge-fund/)
 
 ![AI Hedge Fund dashboard with headline figures, equity line chart and leaderboard table.](docs/dashboard.png)
 
@@ -71,7 +71,7 @@ Real orders, when enabled, pass through every layer below.
 
 ## Results
 
-The public dashboard is the record: [chase-mew.github.io/ai-hedge-fund](https://chase-mew.github.io/ai-hedge-fund/).
+The public dashboard is the record: [chase-manning.github.io/ai-hedge-fund](https://chase-manning.github.io/ai-hedge-fund/).
 
 Figures start at the first published cycle. There is no backtest, because language models have memorised price history up to their training cutoff. Fees, funding and model costs are included. Until there are hundreds of cycles, treat any result as an anecdote about this experiment, not evidence of an edge.
 
