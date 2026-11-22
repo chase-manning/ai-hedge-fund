@@ -1,7 +1,7 @@
 [project]
 name = "ai-hedge-fund"
 version = "1.0.0"
-description = "An autonomous multi asset AI fund that runs in public. Claude proposes, code disposes."
+description = "Public trading experiment on 11 Hyperliquid markets. Claude proposes, code disposes."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

@@ -281,7 +281,9 @@ def _live(
         return
     ceiling = ctx.config.execution.max_live_equity_usd
     if before.equity > ceiling:
-        errors.append(f"Live equity {before.equity:.2f} exceeds the ceiling of {ceiling:.2f}.")
+        errors.append(
+            f"Live equity {before.equity:.2f} exceeds the ceiling of {ceiling:.2f}. No live orders were sent."
+        )
         return
     book = update_bookkeeping(ctx.journal.load_live_bookkeeping(), before.equity, now)
     state = PortfolioState(portfolio_id="live", as_of=now, account=before, bookkeeping=book)

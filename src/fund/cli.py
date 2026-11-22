@@ -37,14 +37,14 @@ from fund.risk.gate import apply_gate
 from fund.scoring.report import build_report
 from fund.venues.hyperliquid import HyperliquidVenue
 
-app = typer.Typer(help="An autonomous multi asset AI fund. Claude proposes, code disposes.")
+app = typer.Typer(help="Public trading experiment on 11 Hyperliquid markets. Claude proposes, code disposes.")
 console = Console()
 logger = logging.getLogger(__name__)
 
 
 @app.callback()
 def main() -> None:
-    """An autonomous multi asset AI fund. Claude proposes, code disposes."""
+    """Public trading experiment on 11 Hyperliquid markets. Claude proposes, code disposes."""
     logging.basicConfig(
         level=logging.INFO,
         format="%(message)s",
@@ -98,7 +98,7 @@ def status(
     mode: Annotated[str | None, typer.Option("--mode", help="paper, testnet, or live.")] = None,
     config_path: Annotated[Path, typer.Option("--config", help="Path to fund.toml.")] = Path("fund.toml"),
 ) -> None:
-    """Show portfolios, the halt flag, the last cycle, and today's model spend."""
+    """Show portfolios, the halt flag, the last cycle and today's model spend."""
     config = load_config(config_path)
     journal = _journal(config)
     chosen = _mode(mode)
@@ -173,7 +173,7 @@ def dashboard(
     out: Annotated[Path, typer.Option("--out", help="Directory for the static site.")] = Path("site"),
     config_path: Annotated[Path, typer.Option("--config", help="Path to fund.toml.")] = Path("fund.toml"),
 ) -> None:
-    """Render the static research site."""
+    """Build the static site from the journal."""
     config = load_config(config_path)
     build_site(_journal(config), config, out, datetime.now(UTC))
     console.print(f"Wrote {out / 'index.html'}.")
@@ -185,7 +185,7 @@ def halt(
     mode: Annotated[str | None, typer.Option("--mode", help="paper, testnet, or live.")] = None,
     config_path: Annotated[Path, typer.Option("--config", help="Path to fund.toml.")] = Path("fund.toml"),
 ) -> None:
-    """Set the halt flag. With --flatten, close the live book."""
+    """Stop the next cycle. With --flatten, also close the live book."""
     config = load_config(config_path)
     secrets = load_secrets()
     journal = _journal(config)
@@ -212,7 +212,7 @@ def halt(
 def resume(
     config_path: Annotated[Path, typer.Option("--config", help="Path to fund.toml.")] = Path("fund.toml"),
 ) -> None:
-    """Clear the halt flag after a confirmation."""
+    """Clear the halt flag after confirmation."""
     config = load_config(config_path)
     journal = _journal(config)
     typer.confirm("Clear the halt and allow the next cycle to trade?", abort=True)
@@ -224,7 +224,7 @@ def resume(
 def doctor(
     config_path: Annotated[Path, typer.Option("--config", help="Path to fund.toml.")] = Path("fund.toml"),
 ) -> None:
-    """Check keys, the journal, market data, the live account, and each Claude model."""
+    """Check keys, the journal, market data, the live account and each Claude model."""
     config = load_config(config_path)
     secrets = load_secrets()
     rows = _doctor(config, secrets)
@@ -429,7 +429,7 @@ def _confirm(gate: GateResult, plans: list[OrderPlan]) -> bool:
             console.print(f"{plan.side} {plan.size} {plan.symbol} ({plan.reason}).")
     else:
         console.print("No live orders.")
-    return typer.confirm("Send these orders?", default=False)
+    return typer.confirm("Send these live orders?", default=False)
 
 
 def _venue(config: FundConfig, secrets: Secrets, mode: Mode) -> HyperliquidVenue:

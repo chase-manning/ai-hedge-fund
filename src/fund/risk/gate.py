@@ -93,7 +93,7 @@ def _halt(portfolio: PortfolioState, universe: list[MarketSpec]) -> GateResult:
     return GateResult(
         targets=targets,
         halt=True,
-        halt_reason="Equity is at or below the maximum drawdown limit, so every target is flat.",
+        halt_reason="Drawdown is at or above the maximum limit, so all target weights are zero.",
     )
 
 
