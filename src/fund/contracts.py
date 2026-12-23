@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Literal
 
@@ -95,12 +95,29 @@ class NewsDigest(Frozen):
     compiled_at: datetime
 
 
+class DailyReading(Frozen):
+    day: date
+    value: float | None  # None is a day without a reading, not zero
+
+
+class MarketAttention(Frozen):
+    symbol: str
+    mentions: list[DailyReading]
+    sentiment: list[DailyReading]
+
+
+class Attention(Frozen):
+    fetched_at: datetime
+    markets: list[MarketAttention]
+
+
 class Snapshot(Frozen):
     cycle_id: str
     as_of: datetime
     session: SessionState
     markets: list[MarketFeatures]
     news: NewsDigest | None = None
+    attention: Attention | None = None
 
 
 # Portfolio

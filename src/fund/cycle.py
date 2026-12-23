@@ -32,6 +32,7 @@ from fund.contracts import (
     Position,
     Snapshot,
 )
+from fund.data.attention import attention_for_cycle
 from fund.data.base import MarketData
 from fund.data.snapshot import build_snapshot
 from fund.execution.executor import execute, plan_orders
@@ -81,6 +82,11 @@ def run_cycle(ctx: CycleContext) -> CycleRecord:
         ctx.journal.write_cycle(record)
         return record
     try:
+        if ctx.secrets.assetfeed_api_key:
+            attention = attention_for_cycle(
+                ctx.secrets.assetfeed_api_key, ctx.config.universe, now, ctx.journal.load_cycles()
+            )
+            snapshot = snapshot.model_copy(update={"attention": attention})
         return _complete(ctx, snapshot, now)
     except Exception as exc:
         logger.exception("Cycle failed after the snapshot.")

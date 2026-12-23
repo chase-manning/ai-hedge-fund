@@ -104,6 +104,15 @@ Copy `.env.example` to `.env` and fill in only the keys you are using.
 
 `fund.toml` holds the fund name, cycle length, paper starting equity, daily model budget, journal directory and autonomy mode. It sets the champion, shadows, model IDs, token prices, news digest switch and search limit. The risk section is the gate: per market weight, gross and net exposure, new risk, minimum trade weight, daily loss, drawdown, flip cooldown, pre-weekend cap, stop range and class caps. The execution section is leverage, minimum order size, mainnet and testnet slippage, price gap limit and live equity ceiling. The paper section holds fill slippage and fees. The universe lists the 11 markets.
 
+## Optional crowd attention
+
+Set `ASSETFEED_API_KEY` in `.env` (or as an Actions secret) to add a block below the news digest with daily mentions and sentiment from the [AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=ai-hedge-fund) for NVDA, AAPL, MSFT, TSLA, gold, bitcoin and ether. Without the key nothing is requested and the prompt is unchanged.
+
+- Each series covers up to seven daily values with their dates and weekdays. The data is delayed, so the newest value can be a couple of days old.
+- A full fetch is 14 requests. Later cycles on the same UTC day reuse the readings stored in the journal.
+- A failed request never stops a cycle. The block is simply shorter or absent.
+- The readings are saved in the cycle record. They are not prices and the risk gate does not use them.
+
 ## Running with real orders
 
 Start on testnet with a new, dedicated wallet. Fund it with a small mainnet deposit so you can claim the testnet faucet, then run `scripts/setup_agent.py` to create an agent key that can trade but cannot withdraw. Put the address and testnet agent key in `.env`. Never put the wallet private key in `.env`.

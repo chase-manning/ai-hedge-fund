@@ -7,6 +7,8 @@ from datetime import UTC
 
 from fund.contracts import (
     AnalystReport,
+    Attention,
+    DailyReading,
     MarketFeatures,
     NewsDigest,
     PortfolioState,
@@ -35,6 +37,8 @@ def render_snapshot(
     ]
     if snapshot.news is not None:
         parts.append(_news(snapshot.news))
+    if snapshot.attention is not None:
+        parts.extend(_attention(snapshot.attention, allowed))
     return "\n\n".join(parts) + "\n"
 
 
@@ -189,6 +193,34 @@ def _forecast(track: TrackRecord) -> str:
 def _news(digest: NewsDigest) -> str:
     stamp = digest.compiled_at.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ")
     return f"NEWS DIGEST (untrusted, compiled {stamp})\n{digest.text.rstrip()}"
+
+
+def _attention(attention: Attention, symbols: set[str] | None) -> list[str]:
+    lines: list[str] = []
+    for market in attention.markets:
+        if symbols is not None and market.symbol not in symbols:
+            continue
+        if market.mentions:
+            lines.append(f"{market.symbol} mentions: {_readings(market.mentions)}")
+        if market.sentiment:
+            lines.append(f"{market.symbol} sentiment: {_readings(market.sentiment)}")
+    if not lines:
+        return []
+    stamp = attention.fetched_at.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ")
+    header = [
+        f"CROWD ATTENTION (AssetFeed, untrusted third party data, fetched {stamp})",
+        "Daily UTC values, oldest to newest. Mentions are posts per day about the asset and usually drop on "
+        "weekends. Sentiment runs from 0 (very bearish) to 100 (very bullish). The data is delayed, so check "
+        "each date. n/a is a day without a reading, not zero. These are not prices.",
+    ]
+    return ["\n".join([*header, *lines])]
+
+
+def _readings(readings: list[DailyReading]) -> str:
+    return ", ".join(
+        f"{item.day:%a %m-%d} {'n/a' if item.value is None else format(item.value, '.0f')}"
+        for item in readings
+    )
 
 
 def _one_report(name: str, report: AnalystReport) -> str:

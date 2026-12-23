@@ -105,6 +105,7 @@ class Secrets(Frozen):
     hl_agent_private_key_testnet: str | None = None
     hl_agent_private_key_mainnet: str | None = None
     allow_mainnet: bool = False
+    assetfeed_api_key: str | None = None
 
     def __repr__(self) -> str:
         return (
@@ -113,7 +114,8 @@ class Secrets(Frozen):
             f"hl_account_address={'set' if self.hl_account_address else 'missing'}, "
             f"hl_agent_private_key_testnet={'set' if self.hl_agent_private_key_testnet else 'missing'}, "
             f"hl_agent_private_key_mainnet={'set' if self.hl_agent_private_key_mainnet else 'missing'}, "
-            f"allow_mainnet={self.allow_mainnet})"
+            f"allow_mainnet={self.allow_mainnet}, "
+            f"assetfeed_api_key={'set' if self.assetfeed_api_key else 'missing'})"
         )
 
 
@@ -163,6 +165,7 @@ def load_secrets() -> Secrets:
         hl_agent_private_key_testnet=_optional("HL_AGENT_PRIVATE_KEY_TESTNET"),
         hl_agent_private_key_mainnet=_optional("HL_AGENT_PRIVATE_KEY_MAINNET"),
         allow_mainnet=os.environ.get("FUND_ALLOW_MAINNET", "").strip() == "yes",
+        assetfeed_api_key=_optional("ASSETFEED_API_KEY"),
     )
 
 

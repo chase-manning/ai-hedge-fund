@@ -49,6 +49,7 @@ jobs:
           HL_AGENT_PRIVATE_KEY_TESTNET: ${{ secrets.HL_AGENT_PRIVATE_KEY_TESTNET }}
           HL_AGENT_PRIVATE_KEY_MAINNET: ${{ secrets.HL_AGENT_PRIVATE_KEY_MAINNET }}
           FUND_ALLOW_MAINNET: ${{ secrets.FUND_ALLOW_MAINNET }}
+          ASSETFEED_API_KEY: ${{ secrets.ASSETFEED_API_KEY }}
         run: uv run fund run
       - if: always()
         run: uv run fund score
